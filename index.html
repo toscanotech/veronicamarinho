@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e8">
+  <meta name="description" content="Veronica Marinho — advocacia empresarial, tributária e de família. Atendimento em todo o Brasil.">
+  <title>Veronica Marinho | Advocacia Empresarial e de Família</title>
+  <link rel="preload" href="assets/veronica-marinho.webp" as="image" type="image/webp">
+  <style>
+    :root {
+      --paper: #f7f1e8;
+      --paper-deep: #eee3d5;
+      --cream: #fffaf2;
+      --ink: #24180f;
+      --brown: #4b2b16;
+      --brown-2: #68421f;
+      --gold: #b88232;
+      --gold-light: #ddb86b;
+      --line: rgba(75, 43, 22, .17);
+      --muted: #70645a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--brown-2); font-size: .76rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; }
+    .section { padding: 108px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 13px 0 12px; font: 400 clamp(2.2rem, 4.2vw, 3.7rem)/1.07 var(--serif); letter-spacing: -.04em; }
+    .section-heading p { max-width: 570px; margin: 0; color: var(--muted); font-size: 1.04rem; }
+    .btn { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 23px; border: 1px solid transparent; border-radius: 4px; font-size: .91rem; font-weight: 700; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--brown); color: var(--cream); }
+    .btn-primary:hover { background: #341d10; }
+    .btn-outline { border-color: var(--brown); color: var(--brown); }
+    .btn-outline:hover { background: rgba(75,43,22,.07); }
+    .btn-light { background: var(--cream); color: var(--brown); }
+    .icon { width: 21px; height: 21px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(247,241,232,.94); border-bottom: 1px solid rgba(75,43,22,.1); backdrop-filter: blur(14px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark { color: var(--gold); font: 400 2.1rem/.9 var(--serif); letter-spacing: -.13em; padding-right: 14px; border-right: 1px solid var(--gold); }
+    .brand-name { display: block; color: var(--ink); font: 400 1.06rem/1.05 var(--serif); letter-spacing: .04em; text-transform: uppercase; }
+    .brand-caption { display: block; margin-top: 5px; color: var(--brown-2); font-size: .59rem; font-weight: 700; letter-spacing: .21em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 27px; margin-left: auto; }
+    .nav-links a { color: #514239; font-size: .82rem; font-weight: 600; transition: color .18s ease; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { min-height: 44px; padding-inline: 18px; font-size: .8rem; }
+    .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line); background: transparent; color: var(--brown); border-radius: 4px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 75px 0 80px; background: linear-gradient(112deg, var(--paper) 0%, #f5ecdf 63%, #e9d9c5 100%); }
+    .hero::after { content: ""; position: absolute; right: -165px; top: -250px; width: 630px; height: 630px; border: 1px solid rgba(184,130,50,.32); border-radius: 50%; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 46px; }
+    .hero-copy { padding: 12px 0 26px; }
+    .hero h1 { max-width: 680px; margin: 23px 0 20px; font: 400 clamp(3.15rem, 6vw, 5.65rem)/.99 var(--serif); letter-spacing: -.055em; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-lede { max-width: 560px; margin: 0; color: #5e5147; font-size: 1.08rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 35px; color: var(--muted); font-size: .82rem; }
+    .hero-note::before { content: ""; width: 36px; height: 1px; background: var(--gold); }
+    .portrait-wrap { position: relative; max-width: 500px; margin: 0 auto; isolation: isolate; }
+    .portrait-orbit { position: absolute; z-index: -1; inset: 4.5% -2.5% -3% 5%; border: 1px solid var(--gold); border-radius: 50%; opacity: .62; }
+    .portrait { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 10px solid rgba(255,250,242,.78); box-shadow: 0 25px 60px rgba(58,35,18,.16); }
+    .portrait-caption { position: absolute; left: -14px; bottom: 28px; max-width: 245px; padding: 18px 22px; background: var(--cream); border-left: 3px solid var(--gold); box-shadow: 0 12px 32px rgba(58,35,18,.1); }
+    .portrait-caption strong { display: block; font: 400 1.16rem/1.2 var(--serif); }
+    .portrait-caption span { display: block; margin-top: 5px; color: var(--muted); font-size: .75rem; }
+
+    .practice-strip { background: var(--brown); color: var(--cream); }
+    .practice-inner { min-height: 90px; display: flex; align-items: center; justify-content: center; gap: clamp(28px, 8vw, 110px); }
+    .practice-item { display: flex; align-items: center; gap: 12px; font: 400 1.12rem var(--serif); }
+    .practice-item .icon { color: var(--gold-light); }
+    .practice-divider { width: 1px; height: 35px; background: rgba(255,250,242,.3); }
+
+    /* About / differentiators */
+    .about-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 80px; align-items: start; }
+    .about-lead h2 { margin: 14px 0 20px; font: 400 clamp(2.35rem, 4vw, 3.65rem)/1.06 var(--serif); letter-spacing: -.04em; }
+    .about-lead p { margin: 0; max-width: 420px; color: var(--muted); }
+    .about-details { border-top: 1px solid var(--line); }
+    .detail-row { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .detail-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--gold); background: rgba(184,130,50,.11); }
+    .detail-row h3 { margin: 0 0 5px; font: 400 1.35rem/1.2 var(--serif); }
+    .detail-row p { margin: 0; max-width: 620px; color: var(--muted); font-size: .94rem; }
+
+    /* Services */
+    .services { background: var(--cream); }
+    .services-top { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .services-top .section-heading { margin-bottom: 42px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service-card { min-height: 244px; padding: 28px 28px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
+    .service-card:hover { background: #f8f1e7; }
+    .service-card .detail-icon { margin-bottom: 24px; }
+    .service-card h3 { margin: 0 0 10px; font: 400 1.48rem/1.2 var(--serif); }
+    .service-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .service-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 29px; padding: 19px 22px; border: 1px solid var(--line); color: var(--brown); }
+    .service-foot p { margin: 0; font-size: .91rem; }
+
+    /* Family practice */
+    .family { position: relative; overflow: hidden; color: var(--cream); background: var(--brown); }
+    .family::before { content: ""; position: absolute; left: -160px; top: -210px; width: 520px; height: 520px; border: 1px solid rgba(221,184,107,.3); border-radius: 50%; }
+    .family-grid { position: relative; display: grid; grid-template-columns: .88fr 1.12fr; gap: 76px; align-items: center; }
+    .family-copy .eyebrow { color: var(--gold-light); }
+    .family-copy h2 { margin: 16px 0 19px; font: 400 clamp(2.5rem, 4.5vw, 4.2rem)/1.02 var(--serif); letter-spacing: -.045em; }
+    .family-copy p { max-width: 450px; margin: 0; color: rgba(255,250,242,.78); }
+    .family-callout { margin-top: 30px; padding: 18px 20px; border-left: 2px solid var(--gold-light); color: rgba(255,250,242,.9); font-size: .9rem; }
+    .family-faq { display: grid; gap: 10px; }
+    .family-faq article { padding: 19px 22px; border: 1px solid rgba(255,250,242,.19); background: rgba(255,250,242,.045); }
+    .family-faq h3 { margin: 0 0 6px; color: var(--gold-light); font: 400 1.26rem/1.25 var(--serif); }
+    .family-faq p { margin: 0; color: rgba(255,250,242,.8); font-size: .89rem; }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 76px; }
+    .faq-intro h2 { margin: 14px 0 15px; font: 400 clamp(2.4rem, 4vw, 3.6rem)/1.04 var(--serif); letter-spacing: -.04em; }
+    .faq-intro p { margin: 0; color: var(--muted); }
+    .accordion { border-top: 1px solid var(--line); }
+    .accordion-item { border-bottom: 1px solid var(--line); }
+    .accordion-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; border: 0; background: transparent; color: var(--ink); text-align: left; font: 400 1.2rem/1.3 var(--serif); }
+    .accordion-trigger span:last-child { color: var(--gold); font: 400 1.6rem/1 var(--sans); transition: transform .2s ease; }
+    .accordion-trigger[aria-expanded="true"] span:last-child { transform: rotate(45deg); }
+    .accordion-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+    .accordion-panel > div { overflow: hidden; }
+    .accordion-panel p { margin: 0; padding: 0 34px 20px 0; color: var(--muted); font-size: .94rem; }
+    .accordion-item.open .accordion-panel { grid-template-rows: 1fr; }
+
+    /* Social and final CTA */
+    .social { padding: 0 0 108px; }
+    .social-card { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; overflow: hidden; padding: 48px 54px; background: var(--paper-deep); }
+    .social-card::after { content: ""; position: absolute; right: 145px; top: -150px; width: 300px; height: 300px; border: 1px solid rgba(184,130,50,.35); border-radius: 50%; }
+    .social-copy, .social-action { position: relative; z-index: 1; }
+    .social-copy h2 { margin: 11px 0 9px; font: 400 clamp(2rem, 3.5vw, 3.15rem)/1.08 var(--serif); letter-spacing: -.04em; }
+    .social-copy p { margin: 0; color: var(--muted); }
+    .instagram-link { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 22px; border: 1px solid var(--brown); color: var(--brown); font-size: .9rem; font-weight: 700; transition: color .2s ease, background .2s ease; }
+    .instagram-link:hover { color: var(--cream); background: var(--brown); }
+    .instagram-link .icon { color: #9a5f18; }
+    .instagram-link:hover .icon { color: var(--gold-light); }
+    .footer { padding: 29px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .77rem; }
+    .footer-brand { color: var(--brown); font: 400 1rem var(--serif); }
+    .footer a { color: var(--brown); }
+
+    /* Lead modal */
+    .floating-instagram { position: fixed; right: 24px; bottom: 24px; z-index: 25; width: 62px; height: 62px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: linear-gradient(145deg,#8a4e9d 2%,#c13584 46%,#e69a41 100%); box-shadow: 0 9px 24px rgba(91,44,50,.32); transition: transform .2s ease, box-shadow .2s ease; }
+    .floating-instagram:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 13px 30px rgba(91,44,50,.4); }
+    .floating-instagram .icon { width: 29px; height: 29px; stroke-width: 1.9; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 22px; background: rgba(25,17,12,.68); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+    .modal-backdrop.show { opacity: 1; visibility: visible; }
+    .modal { width: min(100%, 520px); max-height: min(92vh, 760px); overflow: auto; padding: 32px; background: var(--cream); box-shadow: 0 25px 80px rgba(0,0,0,.25); transform: translateY(12px); transition: transform .2s ease; }
+    .modal-backdrop.show .modal { transform: translateY(0); }
+    .modal-head { display: flex; justify-content: space-between; gap: 20px; align-items: start; margin-bottom: 22px; }
+    .modal-head h2 { margin: 9px 0 5px; font: 400 2rem/1.1 var(--serif); }
+    .modal-head p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .modal-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--brown); font-size: 1.4rem; }
+    .field { margin-top: 16px; }
+    .field label { display: block; margin-bottom: 6px; color: var(--brown); font-size: .82rem; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid rgba(75,43,22,.24); border-radius: 2px; outline: 0; color: var(--ink); background: #fffdf9; }
+    .field textarea { min-height: 104px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,130,50,.12); }
+    .modal-submit { width: 100%; margin-top: 22px; }
+    .privacy-note { margin: 11px 0 0; color: var(--muted); font-size: .73rem; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .76rem; }
+      .brand { min-width: auto; }
+      .hero-grid { grid-template-columns: 1fr .82fr; gap: 24px; }
+      .hero h1 { font-size: clamp(3rem, 7vw, 4.4rem); }
+      .about-grid, .family-grid, .faq-grid { gap: 45px; }
+      .service-card { padding: 24px 22px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(calc(100% - 36px), var(--max)); }
+      .section { padding: 78px 0; }
+      .nav { min-height: 70px; }
+      .brand-mark { font-size: 1.9rem; }
+      .brand-name { font-size: .92rem; }
+      .brand-caption { font-size: .52rem; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+      .menu-toggle .icon { width: 23px; height: 23px; }
+      .nav-cta { display: none; }
+      .nav-links { position: absolute; top: 69px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 17px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 20px rgba(58,35,18,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 4px; border-bottom: 1px solid rgba(75,43,22,.09); font-size: .9rem; }
+      .hero { padding: 54px 0 57px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { max-width: 560px; margin-top: 17px; font-size: clamp(3.15rem, 14vw, 4.45rem); }
+      .hero-lede { font-size: 1rem; }
+      .hero-actions .btn { flex: 1 1 170px; }
+      .portrait-wrap { width: min(84%, 390px); }
+      .portrait { border-width: 7px; }
+      .portrait-caption { left: -16px; bottom: 18px; padding: 13px 16px; }
+      .portrait-caption strong { font-size: 1rem; }
+      .portrait-caption span { font-size: .69rem; }
+      .practice-inner { min-height: 110px; gap: 18px; flex-direction: column; align-items: flex-start; justify-content: center; padding: 18px 0; }
+      .practice-item { font-size: 1rem; }
+      .practice-divider { display: none; }
+      .about-grid, .family-grid, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-lead h2 { max-width: 500px; }
+      .services-top { display: block; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .service-card { min-height: 225px; padding: 21px 18px; }
+      .service-card h3 { font-size: 1.27rem; }
+      .service-card p { font-size: .84rem; }
+      .service-foot { align-items: flex-start; flex-direction: column; }
+      .family { padding-block: 78px; }
+      .family-grid { gap: 37px; }
+      .family-copy h2 { font-size: 3rem; }
+      .social { padding-bottom: 78px; }
+      .social-card { grid-template-columns: 1fr; padding: 34px 26px; }
+      .social-action { justify-self: start; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .floating-instagram { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+    }
+    @media (max-width: 420px) {
+      .hero h1 { font-size: 3rem; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .modal { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Veronica Marinho, início">
+        <span class="brand-mark" aria-hidden="true">VM</span>
+        <span><span class="brand-name">Veronica Marinho</span><span class="brand-caption">Advocacia</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#empresarial">Empresarial</a>
+        <a href="#familia">Direito de Família</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#redes">Redes sociais</a>
+      </nav>
+      <button class="btn btn-primary nav-cta js-open-modal" type="button">Solicitar atendimento</button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Atendimento em todo o Brasil</span>
+          <h1 class="serif">Segurança jurídica para <em>decisões importantes.</em></h1>
+          <p class="hero-lede">Atuação jurídica cuidadosa para proteger empresas, orientar famílias e ajudar você a seguir com mais clareza em cada etapa.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary js-open-modal" type="button">Converse com a advogada</button>
+            <a class="btn btn-outline" href="#empresarial">Conheça a atuação</a>
+          </div>
+          <div class="hero-note">Direito Empresarial, Tributário e de Família</div>
+        </div>
+        <div class="portrait-wrap">
+          <span class="portrait-orbit" aria-hidden="true"></span>
+          <img class="portrait" src="assets/veronica-marinho.webp" alt="Retrato de Veronica Marinho, advogada" width="1254" height="1254">
+          <div class="portrait-caption"><strong>Veronica Marinho</strong><span>Advogada · Pós-graduanda em Direito Empresarial</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="practice-strip" aria-label="Áreas de atuação">
+      <div class="wrap practice-inner">
+        <div class="practice-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 6h14M7 6l-4 8h8L7 6Zm10 0-4 8h8l-4-8ZM6 21h12"/></svg>Direito Empresarial e Tributário</div>
+        <span class="practice-divider" aria-hidden="true"></span>
+        <div class="practice-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-9Z"/><path d="M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg>Direito de Família</div>
+      </div>
+    </div>
+
+    <section class="section" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-lead">
+          <span class="eyebrow">Sobre a atuação</span>
+          <h2>Orientação jurídica com estratégia e proximidade.</h2>
+          <p>Veronica Marinho é advogada com atuação em Direito Empresarial e Tributário, e também em demandas de Direito de Família. É pós-graduanda em Direito Empresarial e atende clientes em todo o Brasil.</p>
+        </div>
+        <div class="about-details">
+          <article class="detail-row">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></svg></span>
+            <div><h3>Visão preventiva</h3><p>Identificação de pontos de atenção para apoiar decisões e reduzir exposição a riscos jurídicos e tributários.</p></div>
+          </article>
+          <article class="detail-row">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/></svg></span>
+            <div><h3>Atuação personalizada</h3><p>Orientação pensada a partir do contexto, dos objetivos e das necessidades de cada pessoa ou negócio.</p></div>
+          </article>
+          <article class="detail-row">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>Comunicação clara</h3><p>Um espaço para entender as possibilidades jurídicas e os próximos passos com mais segurança.</p></div>
+          </article>
+          <article class="detail-row">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5ZM6 10v5c3.5 3 8.5 3 12 0v-5M21 9v6"/></svg></span>
+            <div><h3>Atendimento nacional</h3><p>Atendimento em todo o Brasil, conforme a necessidade de cada demanda.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="empresarial">
+      <div class="wrap">
+        <div class="services-top">
+          <div class="section-heading">
+            <span class="eyebrow">Direito Empresarial e Tributário</span>
+            <h2>Mais estrutura para o seu negócio.</h2>
+            <p>Soluções jurídicas estratégicas para proteger, estruturar e fortalecer empresas em diferentes momentos.</p>
+          </div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h5M9 12h7M9 16h7"/></svg></span>
+            <h3>Contratos empresariais</h3><p>Elaboração e revisão de contratos com atenção às relações e responsabilidades envolvidas.</p>
+          </article>
+          <article class="service-card">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="5" ry="2.5"/><path d="M4 6v4c0 1.4 2.2 2.5 5 2.5M14 6v3M4 10v4c0 1.4 2.2 2.5 5 2.5M14 12v4M4 14v4c0 1.4 2.2 2.5 5 2.5M14 9c0-1.4 2.2-2.5 5-2.5S24 7.6 24 9s-2.2 2.5-5 2.5S14 10.4 14 9Zm0 0v7c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V9"/></svg></span>
+            <h3>Recuperação de créditos</h3><p>Medidas de cobrança extrajudicial e judicial para buscar a recuperação de valores em aberto.</p>
+          </article>
+          <article class="service-card">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 4-4 4 4M7 8v8M21 12l-4-4-4 4M17 8v8M7 16c2 3 8 3 10 0"/></svg></span>
+            <h3>Negociações e acordos</h3><p>Assistência na condução de negociações e na formalização de acordos empresariais.</p>
+          </article>
+          <article class="service-card">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7h14v14M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2M8 7V4h8v3"/></svg></span>
+            <h3>Consultoria societária</h3><p>Orientação sobre estrutura societária e organização das relações entre sócios.</p>
+          </article>
+          <article class="service-card">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 6h14M7 6l-4 8h8L7 6Zm10 0-4 8h8l-4-8ZM6 21h12"/></svg></span>
+            <h3>Demandas cíveis e empresariais</h3><p>Atuação jurídica em demandas relacionadas à atividade civil e empresarial.</p>
+          </article>
+          <article class="service-card">
+            <span class="detail-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16l4-4 3 2 5-7M14 7h4v4"/></svg></span>
+            <h3>Conformidade legal e tributária</h3><p>Orientação para apoiar a adequação jurídica e tributária do negócio.</p>
+          </article>
+        </div>
+        <div class="service-foot"><p>Quer entender qual serviço faz sentido para sua empresa?</p><button class="btn btn-primary js-open-modal" type="button">Agende uma consultoria</button></div>
+      </div>
+    </section>
+
+    <section class="section family" id="familia">
+      <div class="wrap family-grid">
+        <div class="family-copy">
+          <span class="eyebrow">Direito de Família</span>
+          <h2>Cuidado e clareza em cada decisão familiar.</h2>
+          <p>Orientação jurídica em questões de pensão alimentícia, com atenção às necessidades de quem recebe e às possibilidades de quem paga.</p>
+          <div class="family-callout">Cada situação precisa ser analisada individualmente. A conversa inicial ajuda a compreender o contexto e as medidas que podem ser consideradas.</div>
+          <button class="btn btn-light js-open-modal" type="button" style="margin-top:25px">Fale sobre o seu caso</button>
+        </div>
+        <div class="family-faq" aria-label="Informações sobre pensão alimentícia">
+          <article><h3>O que a pensão pode abranger?</h3><p>Alimentação, moradia, saúde, educação e outras necessidades, conforme as circunstâncias do caso.</p></article>
+          <article><h3>Como o valor é definido?</h3><p>A análise considera as necessidades de quem recebe e as possibilidades de quem paga.</p></article>
+          <article><h3>É possível formalizar ou revisar?</h3><p>A orientação jurídica pode ajudar na definição ou revisão da pensão conforme a situação apresentada.</p></article>
+          <article><h3>Há parcelas em atraso?</h3><p>É possível buscar orientação sobre as medidas de cobrança cabíveis para o caso.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <span class="eyebrow">Perguntas frequentes</span>
+          <h2>Antes de dar o próximo passo.</h2>
+          <p>Confira respostas iniciais para dúvidas comuns. Cada caso é analisado de acordo com seus próprios detalhes.</p>
+        </div>
+        <div class="accordion">
+          <article class="accordion-item open">
+            <button class="accordion-trigger" type="button" aria-expanded="true"><span>Quais assuntos empresariais são atendidos?</span><span aria-hidden="true">+</span></button>
+            <div class="accordion-panel"><div><p>Contratos, recuperação de créditos, negociações e acordos, consultoria societária, conformidade legal e tributária, além de demandas cíveis e empresariais.</p></div></div>
+          </article>
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false"><span>A pensão alimentícia inclui apenas alimentação?</span><span aria-hidden="true">+</span></button>
+            <div class="accordion-panel"><div><p>Não necessariamente. Ela pode abranger despesas como moradia, saúde, educação e outras necessidades, conforme o caso concreto.</p></div></div>
+          </article>
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false"><span>O valor da pensão pode ser revisto?</span><span aria-hidden="true">+</span></button>
+            <div class="accordion-panel"><div><p>A possibilidade depende das circunstâncias e das mudanças na situação de quem recebe ou de quem paga. Uma análise individual ajuda a identificar os próximos passos.</p></div></div>
+          </article>
+          <article class="accordion-item">
+            <button class="accordion-trigger" type="button" aria-expanded="false"><span>O atendimento é feito fora da região?</span><span aria-hidden="true">+</span></button>
+            <div class="accordion-panel"><div><p>O perfil informa atendimento em todo o Brasil. Os detalhes de cada atendimento podem ser conversados diretamente com a advogada.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="social" id="redes">
+      <div class="wrap social-card">
+        <div class="social-copy">
+          <span class="eyebrow">Acompanhe</span>
+          <h2>Conteúdo jurídico também no Instagram.</h2>
+          <p>Siga Veronica Marinho e acompanhe as publicações sobre Direito Empresarial, Tributário e de Família.</p>
+        </div>
+        <div class="social-action">
+          <a class="instagram-link" href="https://www.instagram.com/veronicamarinho.advogada/" target="_blank" rel="noopener noreferrer" aria-label="Acessar Instagram de Veronica Marinho">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+            @veronicamarinho.advogada
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Veronica Marinho · Advocacia</span>
+      <span>Atendimento em todo o Brasil</span>
+      <a href="tel:+5547992664652">(47) 99266-4652</a>
+    </div>
+  </footer>
+
+  <button class="floating-instagram js-open-modal" type="button" aria-label="Abrir formulário para solicitar atendimento">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+  </button>
+
+  <div class="modal-backdrop" id="lead-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+      <div class="modal-head">
+        <div><span class="eyebrow">Atendimento personalizado</span><h2 id="modal-title">Vamos conversar?</h2><p id="modal-description">Conte um pouco sobre o que você precisa. A mensagem será preparada para o WhatsApp da advogada.</p></div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Fechar formulário">×</button>
+      </div>
+      <form id="lead-form">
+        <div class="field"><label for="client-name">Seu nome</label><input id="client-name" name="name" autocomplete="name" required placeholder="Como podemos chamar você?"></div>
+        <div class="field"><label for="service-type">Tipo de serviço</label><select id="service-type" name="service" required><option value="" disabled selected>Selecione um assunto</option><option>Contratos empresariais</option><option>Recuperação de créditos</option><option>Negociações e acordos empresariais</option><option>Consultoria societária e contratual</option><option>Conformidade legal e tributária</option><option>Demanda cível ou empresarial</option><option>Pensão alimentícia</option><option>Outro assunto</option></select></div>
+        <div class="field"><label for="client-note">Observação <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><textarea id="client-note" name="note" placeholder="Se quiser, conte brevemente como podemos ajudar."></textarea></div>
+        <button class="btn btn-primary modal-submit" type="submit">Continuar pelo WhatsApp</button>
+        <p class="privacy-note">Seus dados serão usados apenas para preparar esta mensagem de contato.</p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const modal = document.getElementById('lead-modal');
+    const closeModalButton = document.getElementById('modal-close');
+    const nameField = document.getElementById('client-name');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    let previousFocus = null;
+
+    function openModal() {
+      previousFocus = document.activeElement;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      window.setTimeout(() => nameField.focus(), 80);
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (previousFocus) previousFocus.focus();
+    }
+    document.querySelectorAll('.js-open-modal').forEach((button) => button.addEventListener('click', openModal));
+    closeModalButton.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      menuToggle.setAttribute('aria-label', expanded ? 'Abrir menu' : 'Fechar menu');
+      navLinks.classList.toggle('open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menu');
+    }));
+
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => trigger.addEventListener('click', () => {
+      const item = trigger.closest('.accordion-item');
+      const open = item.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(open));
+    }));
+
+    document.getElementById('lead-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = String(form.get('name')).trim();
+      const service = String(form.get('service')).trim();
+      const note = String(form.get('note')).trim();
+      const message = [
+        'Olá, Dra. Veronica! Encontrei seu site e gostaria de conversar sobre atendimento jurídico.',
+        '',
+        `Nome: ${name}`,
+        `Assunto: ${service}`,
+        note ? `Observação: ${note}` : ''
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/5547992664652?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      closeModal();
+    });
+  </script>
+</body>
+</html>
